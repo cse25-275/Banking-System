@@ -1,0 +1,77 @@
+.page {
+    -fx-background-color: #eef2f7;
+}
+
+.sidebar {
+    -fx-background-color: #0f2a4a;
+}
+
+.brand {
+    -fx-text-fill: white;
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-padding: 0 0 18 4;
+}
+
+.nav-button {
+    -fx-background-color: rgba(255, 255, 255, 0.08);
+    -fx-text-fill: white;
+    -fx-background-radius: 10;
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 12 14 12 14;
+    -fx-cursor: hand;
+}
+
+.nav-button:hover {
+    -fx-background-color: rgba(255, 255, 255, 0.2);
+}
+
+.page-title {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #0f2a4a;
+}
+
+.balance-card {
+    -fx-background-color: linear-gradient(to right, #0f2a4a, #2a65b5);
+    -fx-background-radius: 16;
+    -fx-padding: 20 24 20 24;
+}
+
+.balance-caption {
+    -fx-text-fill: #c6d5ea;
+}
+
+.balance-amount {
+    -fx-text-fill: white;
+    -fx-font-size: 32px;
+    -fx-font-weight: bold;
+}
+
+.account-card {
+    -fx-background-color: white;
+    -fx-background-radius: 12;
+    -fx-padding: 16 18 16 18;
+    -fx-border-width: 4 0 0 0;
+    -fx-border-radius: 12;
+    -fx-effect: dropshadow(gaussian, rgba(15, 42, 74, 0.12), 14, 0, 0, 4);
+}
+
+.account-card.savings { -fx-border-color: #0fb5a6; }
+.account-card.investment { -fx-border-color: #f2b134; }
+.account-card.cheque { -fx-border-color: #1d4271; }
+
+.account-name {
+    -fx-text-fill: #6b7a90;
+    -fx-font-weight: bold;
+}
+
+.account-amount {
+    -fx-text-fill: #0f2a4a;
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+}
+
+.status {
+    -fx-text-fill: #6b7a90;
+}

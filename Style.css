@@ -1,0 +1,49 @@
+.page {
+    -fx-background-color: #eef2f7;
+}
+
+.card {
+    -fx-background-color: white;
+    -fx-background-radius: 16;
+    -fx-effect: dropshadow(gaussian, rgba(15, 42, 74, 0.18), 30, 0, 0, 8);
+}
+
+.card-title {
+    -fx-font-size: 26px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #0f2a4a;
+}
+
+.card-subtitle {
+    -fx-text-fill: #6b7a90;
+}
+
+.text-field, .password-field {
+    -fx-background-color: #f8fafc;
+    -fx-background-radius: 8;
+    -fx-border-color: #d9e1ec;
+    -fx-border-radius: 8;
+    -fx-padding: 11;
+}
+
+.text-field:focused, .password-field:focused {
+    -fx-background-color: white;
+    -fx-border-color: #0fb5a6;
+}
+
+.primary {
+    -fx-background-color: #0f2a4a;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8;
+    -fx-padding: 12 0 12 0;
+    -fx-cursor: hand;
+}
+
+.primary:hover {
+    -fx-background-color: #1d4271;
+}
+
+.error {
+    -fx-text-fill: #e5484d;
+}
