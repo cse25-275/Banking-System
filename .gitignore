@@ -1,3 +1,4 @@
 bankdb.mv.db
 bankdb.trace.db
 *.class
+out/
