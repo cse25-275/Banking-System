@@ -47,3 +47,17 @@
 .error {
     -fx-text-fill: #e5484d;
 }
+.success {
+    -fx-text-fill: #1a9d6a;
+}
+
+.link-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: #1d4271;
+    -fx-underline: true;
+    -fx-cursor: hand;
+}
+
+.link-button:hover {
+    -fx-text-fill: #0fb5a6;
+}

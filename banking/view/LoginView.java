@@ -40,6 +40,28 @@ public class LoginView {
         }
     }
 
+    // Opens the Create Account screen.
+    @FXML
+    private void onRegister(ActionEvent event) {
+        try {
+            Parent root = FXMLLoader.load(getClass().getResource("/register.fxml"));
+            Stage stage = (Stage) usernameField.getScene().getWindow();
+            stage.setScene(new Scene(root));
+            stage.setTitle("Banking System - Create Account");
+            stage.centerOnScreen();
+        } catch (IOException e) {
+            messageLabel.setText("Could not open the registration screen.");
+            e.printStackTrace();
+        }
+    }
+
+    // Called by RegisterView after a successful registration: shows a green message.
+    public void showSuccess(String message) {
+        messageLabel.getStyleClass().remove("error");
+        messageLabel.getStyleClass().add("success");
+        messageLabel.setText(message);
+    }
+
     private void openAccountScreen(Customer customer) throws IOException {
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/account.fxml"));
         Parent root = loader.load();

@@ -19,6 +19,7 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
+import javafx.scene.control.ChoiceDialog;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
@@ -73,10 +74,11 @@ public class AccountView {
             return;
         }
         switch (text) {
-            case "Dashboard", "Accounts" -> {
+            case "Dashboard" -> {
                 refreshDashboard();
                 statusLabel.setText("Showing dashboard");
             }
+            case "Open Account", "Accounts" -> doOpenAccount();
             case "Deposit" -> doDeposit();
             case "Withdraw" -> doWithdraw();
             case "Transactions" -> {
@@ -101,6 +103,58 @@ public class AccountView {
             statusLabel.setText("Could not return to login.");
             e.printStackTrace();
         }
+    }
+
+    // Asks for the details one pop-up at a time, then lets the controller open the account.
+    // The controller checks the rules (e.g. Investment needs at least BWP500.00).
+    private void doOpenAccount() {
+        ChoiceDialog<String> typeDialog = new ChoiceDialog<>(AccountController.SAVINGS,
+                AccountController.SAVINGS, AccountController.INVESTMENT, AccountController.CHEQUE);
+        typeDialog.setTitle("Open Account");
+        typeDialog.setHeaderText("Which type of account do you want to open?");
+        typeDialog.setContentText("Account type:");
+        String type = typeDialog.showAndWait().orElse(null);
+        if (type == null) {
+            return;
+        }
+        String branch = askText("Branch", "Branch name");
+        if (branch == null) {
+            return;
+        }
+        String deposit = "";
+        String companyName = "";
+        String companyAddress = "";
+        if (type.equals(AccountController.INVESTMENT)) {
+            deposit = askAmount("Opening deposit (BWP, minimum 500.00)");
+            if (deposit == null) {
+                return;
+            }
+        } else if (type.equals(AccountController.CHEQUE)) {
+            companyName = askText("Employer", "Company name");
+            if (companyName == null) {
+                return;
+            }
+            companyAddress = askText("Employer", "Company address");
+            if (companyAddress == null) {
+                return;
+            }
+        }
+        try {
+            Account account = accountController.openAccount(
+                    customer, type, branch, deposit, companyName, companyAddress);
+            refreshDashboard();
+            statusLabel.setText("Opened " + account.getAccountType() + " account " + account.getAccountNumber());
+        } catch (BankingException e) {
+            statusLabel.setText(e.getMessage());
+        }
+    }
+
+    private String askText(String title, String prompt) {
+        TextInputDialog dialog = new TextInputDialog();
+        dialog.setTitle(title);
+        dialog.setHeaderText(null);
+        dialog.setContentText(prompt + ":");
+        return dialog.showAndWait().orElse(null);
     }
 
     private void doDeposit() {

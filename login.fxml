@@ -26,6 +26,8 @@
             <PasswordField fx:id="passwordField" promptText="Password" />
             <Button fx:id="loginButton" maxWidth="1000.0" mnemonicParsing="false"
                     onAction="#onLogin" styleClass="primary" text="Log In" />
+            <Button fx:id="registerButton" maxWidth="1000.0" mnemonicParsing="false"
+                    onAction="#onRegister" styleClass="link-button" text="New customer? Create an account" />
             <Label fx:id="messageLabel" styleClass="error" wrapText="true" />
          </children>
       </VBox>

@@ -12,6 +12,8 @@ banking/dao/*DaoImpl.java       the SQL (PreparedStatement)
 banking/dao/DatabaseSeeder.java inserts 10 sample customers if the database is empty
 Delete bankdb.mv.db to start again from scratch.
 
+Screens: login.fxml, register.fxml (Create Account), account.fxml (Open Account, Deposit, Withdraw, Transactions)
+
 Sample logins (password for all: password1)
   alice, bob, carol, david, esther, frank, grace, henry, irene, joseph
 

@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<StackPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity"
+           prefHeight="720.0" prefWidth="700.0" styleClass="page"
+           stylesheets="@Style.css"
+           xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="banking.view.RegisterView">
+   <children>
+      <VBox maxHeight="-Infinity" maxWidth="-Infinity" prefWidth="460.0" spacing="12.0"
+            styleClass="card" StackPane.alignment="CENTER">
+         <padding>
+            <Insets bottom="30.0" left="36.0" right="36.0" top="30.0" />
+         </padding>
+         <children>
+            <Label styleClass="card-title" text="Create Account" />
+            <Label styleClass="card-subtitle" text="Register as a new customer" />
+            <HBox spacing="12.0">
+               <children>
+                  <TextField fx:id="firstNameField" promptText="First name" HBox.hgrow="ALWAYS" />
+                  <TextField fx:id="surnameField" promptText="Surname" HBox.hgrow="ALWAYS" />
+               </children>
+            </HBox>
+            <TextField fx:id="addressField" promptText="Address" />
+            <HBox spacing="12.0">
+               <children>
+                  <TextField fx:id="phoneField" promptText="Phone number" HBox.hgrow="ALWAYS" />
+                  <TextField fx:id="emailField" promptText="Email" HBox.hgrow="ALWAYS" />
+               </children>
+            </HBox>
+            <TextField fx:id="usernameField" promptText="Choose a username (3+ characters)" />
+            <PasswordField fx:id="passwordField" promptText="Password (6+ characters)" />
+            <PasswordField fx:id="confirmPasswordField" promptText="Confirm password" />
+            <Button fx:id="createButton" maxWidth="1000.0" mnemonicParsing="false"
+                    onAction="#onCreate" styleClass="primary" text="Create Account" />
+            <Button fx:id="backButton" maxWidth="1000.0" mnemonicParsing="false"
+                    onAction="#onBack" styleClass="link-button" text="Back to log in" />
+            <Label fx:id="messageLabel" styleClass="error" wrapText="true" />
+         </children>
+      </VBox>
+   </children>
+</StackPane>

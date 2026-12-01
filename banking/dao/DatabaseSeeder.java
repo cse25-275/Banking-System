@@ -21,11 +21,11 @@ public class DatabaseSeeder {
         AccountDao accountDao = new AccountDaoImpl();
 
         String[][] people = {
-            {"Boemo",   "Molefe",  "12 Independence Ave, Gaborone", "71234567", "boemo"},
-            {"Kago",     "Dube",    "45 Broadhurst, Gaborone",       "72345678", "kago"},
+            {"Alice",   "Molefe",  "12 Independence Ave, Gaborone", "71234567", "alice"},
+            {"Bob",     "Dube",    "45 Broadhurst, Gaborone",       "72345678", "bob"},
             {"Carol",   "Seretse", "7 Tlokweng Rd, Gaborone",       "73456789", "carol"},
             {"David",   "Kgosi",   "88 Main Mall, Francistown",     "74567890", "david"},
-            {"Ame",  "Modise",  "3 Lobatse St, Lobatse",         "75678901", "ame"},
+            {"Esther",  "Modise",  "3 Lobatse St, Lobatse",         "75678901", "esther"},
             {"Frank",   "Tau",     "21 Maun Rd, Maun",              "76789012", "frank"},
             {"Grace",   "Phiri",   "9 Palapye Cres, Palapye",       "77890123", "grace"},
             {"Henry",   "Sebina",  "56 Kasane Way, Kasane",         "71987654", "henry"},
